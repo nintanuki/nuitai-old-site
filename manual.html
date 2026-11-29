@@ -450,7 +450,7 @@ else if(a.classList.contains("on")){d.classList.add("open");e.preventDefault()}}
         <dt>Stances</dt><dd><b class="fire">Lelua</b>, a fire dance of spins, flips and flying kicks. <b class="water">Wai'Kenpō</b>, a rooted water fist that steps in to take the hits meant for friends.</dd>
         <dt>Weapon</dt><dd>Frying Pan</dd>
         <dt>Skill</dt><dd><b>Cook.</b> He cooks a meal right in the battle. Only meals he knows are on his list: Poi from the start, and any other you have made at the pot, and he takes what he needs from the bag. One meal feeds the whole party, for the ingredients of one, and does for each of them what it would do from the bag. Stir steadily for the best meal. On his next turn he serves it, and a meal can fill them past their full HP for the rest of the fight. A hit before then ruins it. The better he gets with tools, the more his cooking heals, up to double.</dd>
-        <dt>Moves</dt><dd><b>Sauté</b>, a fiery kick. <b>Wave Guard</b>, he takes his friends' blows, at half. <b>Counter</b>: he guards his friends and kicks back at whoever strikes them. <b>Wave Fist</b>, a quick water punch.</dd>
+        <dt>Moves</dt><dd><b>Sauté</b>, a fiery kick. <b>Wave Guard</b>, he takes his friends' blows and blocks 40% of them in row 1, up to all of them in row 7. <b>Counter</b>: he guards his friends and kicks back at whoever strikes them. <b>Wave Fist</b>, a quick water punch.</dd>
         <dt>On the Road</dt><dd>After every battle you win, Kailo feeds everyone still standing, and they get back a little HP. Only Kailo can cook in the pot.</dd>
       </dl>
       <figure class="shot"><div class="frame"><img src="manual/status-kailo.png" alt="Kailo's Status page" width="768" height="672" loading="lazy"></div></figure>
@@ -598,7 +598,7 @@ else if(a.classList.contains("on")){d.classList.add("open");e.preventDefault()}}
       <div>
         <p>Talk to a seller and choose <b>Buy</b> to see what they have, or <b>Sell</b> to sell from the bag: pick a thing and how many, and A trades that many at once. Each seller buys only their own kind of thing, and nobody buys a cooked meal, so eat what you cook. A grocer will buy a fish. In the Sell list, Right and Left turn a page at a time. When choosing how many, Up and Down count one at a time, Right adds ten and Left takes ten off. Your pule is shown at the right.</p>
         <p>Prices are in <b>pule</b> <img class="coin" src="manual/pule.png" alt="">, the shell money of the islands. You will earn pule by selling things, by finishing hunts, and sometimes by digging. Your wallet holds only so much, and bigger wallets can be bought, one size at a time. A full wallet takes no more, and a dig finds none.</p>
-        <p>Each kind of seller has its own wares. A grocer sells food, flour and seeds, and buys ingredients. An angler sells bait. A healer sells medicine. A hunters' lodge sells weapons, relics, Smoke Bombs and bigger battle bags, and buys what monsters leave behind, spare moves included. Moves are never sold: they come from monsters. Some sellers turn up where you least expect them.</p>
+        <p>Each kind of seller has its own wares. A grocer sells food, flour and seeds, and buys ingredients. An angler sells bait. A healer sells medicine. A hunters' lodge sells weapons, relics, Smoke Bombs and bigger battle bags, and buys what monsters leave behind. Element moves are never bought or sold: you learn them (<a class="xref" href="#menu">page 10</a>). Some sellers turn up where you least expect them.</p>
       </div>
     </div>
     <h3 class="ring">Around Town</h3>
@@ -667,8 +667,8 @@ else if(a.classList.contains("on")){d.classList.add("open");e.preventDefault()}}
     <div class="scroll">
     <table class="m">
       <tr><th>Command</th><th>What it does</th></tr>
-      <tr><td>Items</td><td>The party's bag. Use an item, hand one to a member to carry into battle, or learn a move from it.</td></tr>
-      <tr><td>Element</td><td>Each member's element moves, row by row. Choose which moves go in which row.</td></tr>
+      <tr><td>Items</td><td>The party's bag. Use an item, or hand one to a member to carry into battle.</td></tr>
+      <tr><td>Element</td><td>Each member's element moves, row by row. Choose which of the moves they have learned go in which row.</td></tr>
       <tr><td>Equip</td><td>Change weapons and relics, and see how well each member knows their weapons.</td></tr>
       <tr><td>Status</td><td>A page for each member: the eight stats, how close each is to growing, and their rows of moves at a glance.</td></tr>
       <tr><td>Party</td><td>Choose who fights and who waits on the bench.</td></tr>
@@ -687,12 +687,12 @@ else if(a.classList.contains("on")){d.classList.add("open");e.preventDefault()}}
         <p>The window at the bottom tells you what the item under the hook does, and how long a food keeps at sea.</p>
       </div>
     </div>
-    <p>To use or hand over an item, put the hook on it and press A. The item rides on the hook: carry it over to a member and press A on them, and you are asked <b>Use</b> or <b>Give</b>. Use it, and that member takes it; Give it, and it goes into their battle bag. B puts it back on the list. A move item asks who should learn it the same way, and only those who can are lit.</p>
+    <p>To use or hand over an item, put the hook on it and press A. The item rides on the hook: carry it over to a member and press A on them, and you are asked <b>Use</b> or <b>Give</b>. Use it, and that member takes it; Give it, and it goes into their battle bag. B puts it back on the list.</p>
     <p>With nothing on the hook, press A on a member to look in their own bag. Press A on an item there for <b>Use</b> or <b>Take</b>: Take sends it back to the shared bag. B goes back.</p>
 
     <h3 class="ring">Element</h3>
     <div class="pair">
-      <figure class="shot"><div class="frame"><img src="manual/loadout.png" alt="The Element screen: Kailo on top, his moves in a numbered row below" width="768" height="672"></div></figure>
+      <figure class="shot"><div class="frame"><img src="manual/loadout.png" alt="The Element screen: Kailo on top, his moves in numbered rows below" width="768" height="672"></div></figure>
       <div>
         <p>Every element move sits in a numbered row, from 1 to 7. The row is what the move costs in Mana. A row holds up to three moves.</p>
         <p>Move a move up to a higher row and it grows stronger, but it costs more.</p>
@@ -700,7 +700,12 @@ else if(a.classList.contains("on")){d.classList.add("open");e.preventDefault()}}
         <p>The window at the bottom tells you what the move under the hook does.</p>
       </div>
     </div>
-    <p>Press A on an empty slot and a list pops up with every move the member knows. A move already in a row is grayed and marked with its row, R1 for row 1; pick it and it moves here. Press A on a move in a slot to pick it up, then A on another slot to put it there, trading with whatever was in it; B puts it back. Press X on a move in a slot to swap it for another from the list. A move you know but have not placed waits in the list: it is never lost. Press Y to flip the stance the member starts a battle in.</p>
+    <p>Press A or X on an empty slot and a list pops up with every move the member has learned. A move already in a row is grayed and marked with its row, R1 for row 1; pick it and it moves here. Press A on a move in a slot to pick it up, then A on another slot to put it there, trading with whatever was in it; B puts it back. Press X on a move in a slot to take it out. A move that is not in a row is still learned: it waits in that member's list and is never lost. Press Y to flip the stance the member starts a battle in.</p>
+
+    <h3 class="ring">Learning Moves</h3>
+    <p>Element moves are not things you carry. Each member remembers every move they have learned, and learns new ones two ways.</p>
+    <p><b>From monsters.</b> When a monster uses an element move in a battle, anyone fighting who has its element and does not know it may learn it on the spot. The one it hits, or who steps in front of it, has a better chance. A message along the top says who learned what, and the move goes straight into an empty slot, ready to use in that very battle. With every slot full, it waits in their list. A move with two elements can be learned only by someone with both. So let a monster show off before you finish it.</p>
+    <p><b>From people.</b> Some people teach. If a move could go to more than one of you, they ask who should learn it. If nobody with you can learn it, they say so, and offer it again once someone can.</p>
 
     <h3 class="ring">Equip</h3>
     <div class="pair">
@@ -772,7 +777,7 @@ else if(a.classList.contains("on")){d.classList.add("open");e.preventDefault()}}
       <tr><td>Item</td><td>Use an item from the battle bag of the one whose turn it is (<a class="xref" href="#items">page 26</a>). Some medicines cure a trouble, and some get a fallen friend back on their feet. You can aim any item at either side. See Choosing a Target below.</td></tr>
       <tr><td>Defend</td><td>Take half damage from blows until your next turn, and gain 1 Mana.</td></tr>
       <tr><td>Escape</td><td>Try to run away. Press the L and R buttons in turn, at a steady beat of your own: the steadier the beat, the better the chance to get away. It does not always work, and you cannot run from some fights. A try that fails costs the turn and leaves you waiting a long while for the next one. Only the one who runs gets away, with the HP they have; the rest fight on. If everyone left behind falls, the fight is over, but it is not the end of the game.</td></tr>
-      <tr><td>Equip</td><td>Two choices. <b>Weapon</b>: take a spare weapon from the bag. <b>Element</b>: move one element, from the moves you know but have not placed into a row, or from one row to another. Either one ends your turn.</td></tr>
+      <tr><td>Equip</td><td>Three choices. <b>Weapon</b> and <b>Relic</b>: change to a spare from your own battle bag. <b>Element</b>: change one element move. Pick up a move and put it in another slot, or press X to see every move you have learned and swap one in. Any of them ends your turn.</td></tr>
       <tr><td>Swap</td><td>Trade places with someone on the bench. It costs nothing, and the one coming in takes the turn.</td></tr>
       <tr><td>Combo</td><td>Two members strike together. See below.</td></tr>
     </table>
@@ -900,16 +905,16 @@ else if(a.classList.contains("on")){d.classList.add("open");e.preventDefault()}}
     </div>
 
     <h3 class="ring">Battle Bags</h3>
-    <p>In a fight, Item lists only what the one whose turn it is carries in their own battle bag. Each member starts with a small bag that holds a few things, one to a slot, and bigger bags hold more. Anything you can use in a fight fits: medicine, meals and food that heals, but never tools or gear. To pack one, press A on the item on the Items screen, carry it on the hook to the member, press A on them and choose Give. Press A on a member with nothing on the hook to look in their bag, and Take gives an item back to the shared bag. Whatever goes in a bag leaves the shared bag, and the Items screen shows under each member how full their bag is. Kailo's Cook still cooks from the shared bag.</p>
+    <p>In a fight, Item lists only what the one whose turn it is carries in their own battle bag. Each member starts with a small bag that holds a few things, one to a slot, and bigger bags hold more. Anything you can use in a fight fits: medicine, meals and food that heals, and spare weapons and relics to change to, but never tools. Element moves never go in a bag: they are learned. To pack one, press A on the item on the Items screen, carry it on the hook to the member, press A on them and choose Give. Press A on a member with nothing on the hook to look in their bag, and Take gives an item back to the shared bag. Whatever goes in a bag leaves the shared bag, and the Items screen shows under each member how full their bag is. Kailo's Cook still cooks from the shared bag.</p>
 
     <h3 class="ring">Island Medicine</h3>
     <p>The islanders heal with the plants that grow around them: fruit, roots, leaves and oil. Some medicine restores HP, some cures a trouble like poison or a burn, and some gets a fallen friend back on their feet. Each item's window says what it does.</p>
     <div class="scroll">
     <table class="m">
       <tr><th>Name</th><th>What it does</th></tr>
-      <tr><td class="item"><img src="manual/noni.png" alt="">Noni Pulu</td><td>Noni poultice. Restores 30 HP. It stinks.</td></tr>
-      <tr><td class="item"><img src="manual/awa.png" alt="">'Awa Tonic</td><td>Kava tonic. Restores 80 HP. A calming root drink.</td></tr>
-      <tr><td class="item">Life Totem</td><td>A carved totem. Brings a fallen friend back with half their HP. Used on an undead monster, it destroys it outright.</td></tr>
+      <tr><td class="item"><img src="manual/noni.png" alt="">Noni Pulu</td><td>Noni poultice. Restores 25% of your HP. It stinks.</td></tr>
+      <tr><td class="item"><img src="manual/awa.png" alt="">'Awa Tonic</td><td>Kava tonic. Restores 55% of your HP. A calming root drink.</td></tr>
+      <tr><td class="item">Life Totem</td><td>A carved totem. Brings a fallen friend back with 55% of their HP. Used on an undead monster, it destroys it outright.</td></tr>
       <tr><td class="item"><img src="manual/kukui.png" alt="">Kukui</td><td>Candlenut oil. In battle, cures a burn.</td></tr>
       <tr><td class="item"><img src="manual/ti_leaf.png" alt="">Ti Leaf</td><td>A cool leaf. In battle, cures sleep and confusion.</td></tr>
       <tr><td class="item"><img src="manual/olena.png" alt="">'Ōlena</td><td>Turmeric. In battle, cures poison.</td></tr>
@@ -923,7 +928,6 @@ else if(a.classList.contains("on")){d.classList.add("open");e.preventDefault()}}
     <div class="scroll">
     <table class="m">
       <tr><th>Name</th><th>Description</th></tr>
-      <tr><td>Elements</td><td>An item that teaches one member an element move, kept under Elements in the bag and named for the move it teaches. No shop sells them: monsters leave them behind, and they turn up in chests. A spare can be sold, and found again. Some are a <b>kapa</b>, painted bark cloth that shows the move in pictures, so anyone can learn from it. Some are a <b>lontar</b>, a palm-leaf book with the move written in it, which needs someone to read it out: Hina can, so a lontar waits in the bag while she is away. Use it and that member learns the move. Then it is gone.</td></tr>
       <tr><td>Seer's Shell</td><td>Hold it to your eye in battle to read an enemy's elements, HP and Mana. The reading stays under the enemy for the rest of the fight. Used up.</td></tr>
       <tr><td>Smoke Bomb</td><td>Throw it in battle and the whole party gets away at once, with no beat to keep. Only where Escape works. Used up. The hunters' lodge sells them, and monsters and chests sometimes have one.</td></tr>
       <tr><td>Materials</td><td>What you gather out in the world, like wood chopped from trees.</td></tr>
@@ -940,7 +944,7 @@ else if(a.classList.contains("on")){d.classList.add("open");e.preventDefault()}}
     <p class="lead">Your party never gains levels. They grow stronger by doing.</p>
     <p><b>Stats grow by use.</b> Each time you use a stat, it fills a little, and when it is full, it goes up. Land strong blows and Strength grows. Land light strokes one after another and Agility grows. Take blows and Endurance grows. Heal a friend or strike with magic and Intelligence grows, faster for greater magic. A weaker foe teaches less than one your equal. When a stat goes up, a message along the top of the screen tells you, and a stat can go up more than once in a battle.</p>
     <p><b>Weapons grow too.</b> Each kind of weapon a member can hold has its own Mastery level, earned by landing strokes with it. Look under Equip on the field menu (<a class="xref" href="#menu">page 10</a>).</p>
-    <p><b>New moves come from what you find:</b> items named for a move, which monsters leave behind, and people who teach you.</p>
+    <p><b>New moves are learned:</b> from monsters that use them on you, and from people who teach (<a class="xref" href="#menu">page 10</a>).</p>
     <p><b>Seeds</b> raise a stat for good.</p>
     <h3 class="ring">The Eight Stats</h3>
     <div class="scroll">
